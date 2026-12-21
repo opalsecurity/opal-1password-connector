@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     -ldflags "-X github.com/opalsecurity/opal-1password-connector/onepasswordconnector.Version=${VERSION}" \
     -o /opal-1password-connector .
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* \
 	&& useradd --uid 10001 --create-home connector \
 	&& mkdir -p /data /opt/op && chown connector:connector /data
